@@ -17,7 +17,8 @@ The main way of reporting the metrics is by calling the `get_metrics` method on 
 
 For more detailed reporting, we will use plots and callbacks.
 
-## Model
+# General logging framework
 
-Model is responsible for 
+The `modules/logging.py` contains the classes required for logging. The main class is the `LoggingMixin` which should be used as one of the base classes for all modules/classes that require logging to be enable, for example, Model, Sampler and Loss. The `LoggingMixin` will expose the `log()` method that can be used to log any scalar or vector. In order to inform the `LoggingMixin` about what type of quantities we will be logging, we will need to add and entry in `self.logging_buffer` dictionary. The key of the entry can be any string and the value will be an instance of `LoggedValue` (any of its subclasses). 
+
 
