@@ -56,6 +56,10 @@ The two important concepts to note here are **Direct Logged Values** and **Child
 As seen, a Node can have as many `log-x` or **direct logged values** as it wants. The direct logged values have to be registered in the constructor by adding an entry to the dictionary `self.logging_buffer: Dict[str, LoggedValue]`. The `LoggingMixin` will expose the `log()` method that can be used to log the registered **Direct logged values**.
 
 ### Children Nodes
-Apart from Direct Logged Values, an instance of `LoggingMixin` or a Node can also have as many children instances of `LoggingMixin`.
+Apart from Direct Logged Values, an instance of `LoggingMixin` or a Node can also have as many children instances of `LoggingMixin` or Nodes as required. The children nodes have to be registered by appending to the list `self.logging_children: List[LoggingMixin]`. The head Node will collect the logs from all Direct Logged Values and Children recursively on each call to `get_all()`. Hence, the `get_all()` method should only be called from the head node which in our case is the main model.
+
+Ex:
+
+See the code for `get_metrics()` in the base model, the constructor for inference_net sampler, the constructor of the base loss and the constructor for margin based loss.
 
 
