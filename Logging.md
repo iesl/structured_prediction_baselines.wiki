@@ -56,6 +56,6 @@ The two important concepts to note here are **Direct Logged Values** and **Child
 As seen, a Node can have as many `log-x` or **direct logged values** as it wants. The direct logged values have to be registered in the constructor by adding an entry to the dictionary `self.logging_buffer: Dict[str, LoggedValue]`. The `LoggingMixin` will expose the `log()` method that can be used to log the registered **Direct logged values**.
 
 ### Children Nodes
-Apart from Direct Logged Values, an instance of 
+Apart from Direct Logged Values, an instance of `LoggingMixin` or a Node can also have as many children instances of `LoggingMixin`.
 
 
