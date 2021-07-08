@@ -19,6 +19,43 @@ For more detailed reporting, we will use plots and callbacks.
 
 # General logging framework
 
-The `modules/logging.py` contains the classes required for logging. The main class is the `LoggingMixin` which should be used as one of the base classes for all modules/classes that require logging to be enable, for example, Model, Sampler and Loss. The `LoggingMixin` will expose the `log()` method that can be used to log any scalar or vector. In order to inform the `LoggingMixin` about what type of quantities we will be logging, we will need to add and entry in `self.logging_buffer` dictionary. The key of the entry can be any string and the value will be an instance of `LoggedValue` (any of its subclasses). 
+The `modules/logging.py` contains the classes required for logging. The main class is the `LoggingMixin` which should be used as one of the base classes for all modules/classes that require logging to be enable, for example, Model, Sampler and Loss. 
+
+Each `LoggingMixin` will act as a node of a tree. The following figure shows two instances of `LoggingMixin`, *Parent-Node* and *Child-Node*.
+
+```
+
+  Parent-Node
+        │
+        ├────log-1
+        │
+        ├────log-2
+        │ .
+        │ .
+        │
+        └──Child-Node
+               │
+               ├───
+               │
+               ├───
+               │
+               .
+               .
+               .
+
+                    Leaf-Node
+                       │
+                       ├────log-1
+                       │
+                       └────log-2
+
+```
+The two important concepts to note here are **Direct Logged Values** and **Children Nodes**.
+
+### Direct Logged Values
+As seen, a Node can have as many `log-x` or **direct logged values** as it wants. The direct logged values have to be registered in the constructor by adding an entry to the dictionary `self.logging_buffer: Dict[str, LoggedValue]`. The `LoggingMixin` will expose the `log()` method that can be used to log the registered **Direct logged values**.
+
+### Children Nodes
+Apart from Direct Logged Values, an instance of 
 
 
