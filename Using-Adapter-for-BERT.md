@@ -1,7 +1,7 @@
 ### Installing adapter package 
 `pip install adapter-transformers` 
 
-I strongly advise that you create another environment for this!  --> FYI, what I did for this was simply copying current virtual env directory (e.g. A ) to new name you want (e.g. B ) and then modifying `B/bin/activate` file.
+I strongly advise that you create another environment for this as we don't want other transformer/BERT models to be affected by this installation. FYI, what I did for this was simply copying current virtual env directory (e.g. `A` ) to new name you want (e.g. `B` ) and then modifying `B/bin/activate` file.
 
 ### How adapter loading works. 
 
@@ -27,6 +27,7 @@ The usual usage is using one adapter at a time, but for our usage, we want both 
 
 `model.active_adapters = ac.Parallel(adapter1, adapter2)`
 
+The [adapter-hub](https://github.com/Adapter-Hub/adapter-transformers/commit/e396d9c44b5beee86c28262921e2af38d0295674) recently added unit tests for Parallel option upon my request (nice!). 
 
 ### Choosing which adapter to backpropagate
 
@@ -40,6 +41,28 @@ model.train_adapter(scorenn)
 # only finetune tasknn, freezing scorenn
 model.train_adapter(tasknn)
 ```
+
+### To work with AllenNLP
+
+To work with allenNLP, I've written a wrapper files 
+[cached_transformer_adapters.py](https://github.com/dhruvdcoder/structured_prediction_baselines/blob/feat/adapter/cached_transformer_adapters.py),
+[pretrained_transformer_adpater_embedder](https://github.com/dhruvdcoder/structured_prediction_baselines/blob/feat/adapter/pretrained_transformer_adpater_embedder.py) in the `feat/adapter` branch.
+
+This wrapper covers the basic addition, loading of adapters but does not handle `parallel` functionality nor freezing/unfreezing certain adapters. The latter needs to be taken care of inside the training loop and where to perform former is a design choice. 
+
+### Saving & loading adpaters.
+Saving and loading adapters can be done as shown in [tutorial](https://docs.adapterhub.ml/quickstart.html). I found it to be odd that you don't need the `adapter_task_name` (which in this example is 'sst-2') in loading the adapters, but I guess this it is what it is.
+```
+# save model
+model.save_pretrained('./path/to/model/directory/')
+# save adapter
+model.save_adapter('./path/to/adapter/directory/', 'sst-2')
+
+# load model
+model = BertModel.from_pretrained('./path/to/model/directory/')
+model.load_adapter('./path/to/adapter/directory/')
+```
+
 
 
 
